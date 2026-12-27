@@ -1,6 +1,7 @@
 'use client'
 
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { FitText } from '@/components/pawsmile/FitText'
 import {
   WEEKDAYS_KO,
   formatDateWithWeekday,
@@ -55,8 +56,8 @@ export function RecordCalendar({
       aria-label="기록 달력"
       className="rounded-[26px] border border-line bg-card p-4 shadow-[0_1px_2px_rgba(36,55,44,0.03),0_18px_40px_-30px_rgba(36,55,44,0.25)]"
     >
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-sans font-semibold text-[21px] leading-[1.3] tracking-[-0.03em] text-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="whitespace-nowrap font-sans font-semibold text-[21px] leading-[1.3] tracking-[-0.03em] text-foreground">
           {monthTitle}
         </h2>
         <div
@@ -71,7 +72,7 @@ export function RecordCalendar({
               aria-pressed={mode === option}
               onClick={() => onModeChange(option)}
               className={cn(
-                'pressable min-h-10 rounded-[11px] px-3.5 text-[13px] font-semibold transition-colors',
+                'pressable min-h-10 whitespace-nowrap rounded-[11px] px-3.5 text-[13px] font-semibold transition-colors',
                 mode === option
                   ? 'bg-card text-foreground shadow-[0_2px_8px_rgba(36,55,44,0.08)]'
                   : 'text-muted-foreground',
@@ -145,9 +146,7 @@ export function RecordCalendar({
                 >
                   {WEEKDAYS_KO[date.getDay()]}
                 </span>
-                <span className="tabular text-[17px] font-semibold leading-none">
-                  {date.getDate()}
-                </span>
+                <FitText className="tabular text-[17px] font-semibold leading-none">{date.getDate()}</FitText>
                 <span
                   aria-hidden="true"
                   className={cn(
@@ -202,7 +201,7 @@ export function RecordCalendar({
                           : 'text-foreground hover:bg-muted',
                   )}
                 >
-                  <span className="tabular leading-none">{cell.day}</span>
+                  <FitText className="tabular leading-none">{cell.day}</FitText>
                   <span
                     aria-hidden="true"
                     className={cn(

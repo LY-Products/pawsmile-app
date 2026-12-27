@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { Check, Pause, Play, Sparkles, Volume2, VolumeX, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Button, ButtonLink } from '@/components/pawsmile/Button'
+import { FitText } from '@/components/pawsmile/FitText'
 import { ConfirmSheet } from '@/components/pawsmile/Sheet'
 import { todayKey } from '@/lib/pawsmile/date'
 import { BACK_EVENT, isNativeApp, setNativeKeepAwake } from '@/lib/pawsmile/native'
@@ -331,9 +332,8 @@ export default function BrushPage() {
               </>
             ) : (
               <>
-                <span className="tabular text-[58px] font-light leading-none tracking-[-0.025em] text-foreground">
-                  {formatClock(remainingMs)}
-                </span>
+                {/* 원 안쪽 지름(약 230px)을 넘지 않는다. */}
+                <FitText max={206} className="tabular text-[58px] font-light leading-none tracking-[-0.025em] text-foreground">{formatClock(remainingMs)}</FitText>
                 <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-3 py-1.5 text-[12px] font-semibold text-primary">
                   {status === 'paused' ? '잠시 멈춤' : status === 'running' ? `${stepIndex + 1} · ${activeStep.label}` : '2분 타이머'}
                 </span>
