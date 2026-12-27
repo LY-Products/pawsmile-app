@@ -358,7 +358,8 @@ await step('출시 빌드', async () => {
   const row = await until(() => node(ui(), /text="양치 알림"/), 60_000)
   const width = Number(sh('wm size').match(/(\d+)x/)[1])
   // 스위치는 글자 줄의 오른쪽 끝에 있다. 화면이 늦게 그려져 눌림이 사라질 수 있으므로 권한 창이 뜰 때까지 다시 누른다.
-  const allow = await until(async () => { sh(`input tap ${Math.round(width * 0.87)} ${row.y + 20}`); await sleep(4000); return node(ui(), /permission_allow_button"/) }, 120_000)
+  // 화면이 움직이는 중에 잰 위치일 수 있어, 누를 때마다 줄의 위치를 다시 잰다.
+  const allow = await until(async () => { const now = node(ui(), /text="양치 알림"/) ?? row; sh(`input tap ${Math.round(width * 0.87)} ${now.y + 20}`); await sleep(4000); return node(ui(), /permission_allow_button"/) }, 120_000)
   if (!allow) throw new Error('알림 권한 창이 뜨지 않음')
   sh(`input tap ${allow.x} ${allow.y}`); await sleep(3000)
   const n = (sh('dumpsys alarm').match(new RegExp(`Alarm\\{[^}]*${PKG}`, 'g')) ?? []).length
