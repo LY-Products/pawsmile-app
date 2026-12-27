@@ -16,7 +16,7 @@ Android: `pnpm android:sync` 이후 Android Studio에서 android 폴더를 열�
 
 ## 배포
 
-- 앱 체험: [Vercel](https://pawsmile-app-test-three.vercel.app/)
+- 앱 체험: [Vercel](https://dentipet.vercel.app/)
 - 공식 사이트는 별도 pawsmile-web 저장소에서 운영됩니다.
 - main과 release 브랜치에 push하면 Android Actions가 동작합니다. 업로드 키는 기존 Secrets로 관리하며 키/비밀번호는 커밋하지 않습니다.
 - 서명 및 실제 기기 검증 후 Play Console에 올립니다. [출시 가이드](../RELEASE_GUIDE.md)를 참조하세요.
