@@ -11,7 +11,8 @@
     "build:app": "PAWSMILE_STATIC=1 next build",
     "android:sync": "pnpm build:app && cap sync android",
     "licenses:update": "node scripts/licenses.mjs",
-    "test:e2e": "node tests/e2e.mjs"
+    "test:e2e": "node tests/e2e.mjs",
+    "test:reliability": "node --test tests/reliability.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
