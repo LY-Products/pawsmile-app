@@ -66,3 +66,12 @@ Node.js 24+, pnpm, Android 빌드에는 JDK 21 및 Android SDK가 필요합니�
 [Yeeun Lee](https://github.com/yeeun-lee-bit) · [Portfolio](https://portfolio-two-flax-79.vercel.app/)
 
 <div align="center"><sub>Made for dogs. Designed for the people who love them.</sub></div>
+
+## 예외 처리 및 재현 가능한 검증 (2027-01-02)
+
+- **문제와 해결:** CSV 내보내기에서 숨은 공백·제어문자 뒤의 수식 시작 문자를 무력화하고 따옴표·쉼표·한글을 보존합니다.
+- **구현:** [lib/pawsmile/csv-cell.ts](lib/pawsmile/csv-cell.ts)
+- **신규 자동 테스트:** Node.js 24.24.0에서 **12/12 통과** ([테스트 소스](tests/reliability.test.mjs)).
+- **재현:** `node --test tests/reliability.test.mjs` (의존성 설치 없이 실행, Node.js 24).
+- 이 수치는 해당 변경 모듈의 단위 회귀 검사입니다. 전체 브라우저 E2E, 플랫폼 빌드, 실제 기기·운영 배포의 재검증 결과와는 구분합니다.
+- [상세 검증 기록](docs/RELIABILITY_20270102.md)
